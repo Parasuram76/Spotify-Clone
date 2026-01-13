@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="/assets/logo-ygPyot1a.png">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Karma:wght@300;400;500;600;700&family=Mirza:wght@400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" crossorigin href="/assets/index-DDvPm8Zu.css">
+</head>
+
+<body>
+    <div class="main">
+        <div class="sidebar">
+            <div class="nav">
+                <div class="nav-option" style="opacity: 1;">
+                    <i class="fa-brands fa-spotify" style="font-size: 1.5rem;"></i>
+                    <a href="#" style="opacity: 1; ">Spotify</a>
+                </div>
+                <div class="nav-option" style="opacity: 1;">
+                    <i class="fa-solid fa-house"></i>
+                    <a href="#" style="opacity: 1;">Home</a>
+                </div>
+                <div class="nav-option">
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" placeholder="Search" class="search">
+                    </div>
+                </div>
+            </div>
+            <div class="library">
+                <div class="options">
+                    <div class="lib-option nav-option">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABmCAYAAAA9KjRfAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAMQSURBVHgB7d3xbdNAHMXxF8QA3YBjAsIGZYMyAWYCskHDBMAEgQkoE6RM0DJBwgRhg+N38hVZVVyffXf2k3gf6dSqinJuvrlz4n8MRN77Sxt7GyffCr83qOzMvHdzzBvnvojzNzaubDgwsAO59v2uUcnAvDtUZM//ofMm6Pq0aJj47hhyhcLCP50w7xYVDLwRgoOfaZWeO7i9H7ZHYfacu4R5TyjMnnPt0333c6+W1CNDYb49V6R4gYJ82hvhsWrb9mPPsJwLLGON8bZ+pm1sySBLmfpGcDZ2cYU5VPI/BsnV2LirtY0pyDRhlT1sY1O2wF4KksehXS3FtjEFKaOxsS9x0leQchzak/4hZ7UoSHnORogy6RKMgtSzwYRtTEH6fbRxRB6HdhtLvgSjIP3C1eY3Nr4gX7g4e0j57qIgT1itVkcbYet5ifzVEgxeglGQBDFMiPIe5baxs99dFGQEi/IV7Tb2DfkanLkEoyAjxdXS2K+vkb9aupdgXPiDgkxkUe7jNhY+jf1BHof2I/KFgmSyKFu0qyV3G3M2NgpSQGcbyz3pv1OQgsJJv7ONTeEUpIK4jYUwNxhJQSqJ29hbjNzGFKSyzneXJAoyg7BaUh+rIGQUhIyCkFEQMgpCRkHIKAgZBSGjIGQUhIyCkFEQMgpCRkHIKAgZBSGjIGQUhIyCkFEQMgpCRkHIKAgZBSGjIGQUhIyCkFEQMgpCRkHIKAgZBSGjIGQUhIyCkFEQMgpCRkHIKAgZBSGjIGQUhIyCkFEQMgpCRkHIKAgZBSGjIGQUhIyCkFEQMgpCRkHIKAgZBSGjIGQUhIyCkFEQMgpCRkHIKAgZBSHzHNLn6L3H3LRCyCgIGQUhoyBkQpCUG+vm3nx3rudMcQSvYwhyn/DAnyjvR8Jjws0Zf6OsGv9LKbewj3aXfphDYeFW1TZOA/M2KCzOe/B8wmvhHg6yeeJBDSqx5177/hdni0oG5l1CeJ3X4dhWnYN09mNj41X80y8bn8fcpXLii+POzHtj896iojjvNs67xjKOaLfuf6/zX6WWdM22VhBRAAAAAElFTkSuQmCC" alt="">
+                        <a href="#">Your Library</a>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+                <div class="lib-box">
+                    <div class="box">
+                        <p class="box-p1">
+                            Create your first playlist
+                        </p>
+                        <p class="box-p2">
+                            It's easy, we'll help you
+                        </p>
+                        <button class="badge">Create playlist</button>
+                    </div>
+                    <div class="box">
+                        <p class="box-p1">
+                            Let's find some podcasts to follow
+                        </p>
+                        <p class="box-p2">
+                            We'll keep you updated on new episodes
+                        </p>
+                        <button class="badge">Browse podcasts</button>
+                    </div>
+                </div>
+            </div>          
+            <div class="legal">
+                <div class="legalwords">
+                    <h6>Legal</h6>
+                    <h6>Safety&Privacy Center</h6>
+                    <h6>Privacy Policy</h6>
+                    <h6>Cookies</h6>
+                    <h6>About Ads</h6>
+                    <h6>Accessibility</h6>
+                </div>
+                <h6 style="margin-left: 2.6rem; font-size: 12px; font-weight: 200; margin-top: 14px;">Cookies</h6>
+                <div class="language">
+                    <div><i class="fa-solid fa-globe"></i><p style="margin-top: 0px;">English</p></div>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        <div class="main-content">
+        <div class="bgm">
+            <div class="sticky-nav">
+                <div class="sticky-nav-icons">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABiSURBVHgB7ZXBCYAwEAQXK7EES7GkdKIdWIKlWIIlrAHzyiuQ2xCSG7jfMQP3OWBqSK5xrjg7rEnyhz8BlmTyE5a4fDz5ppa/tfKlcI9QkN3/gAKPeKRZJEBBitxUvMxu+ADW1gzod8+2FgAAAABJRU5ErkJggg==" alt="">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABnSURBVHgB7ZXBCYBQDEODk3SEP4ojuYlu4AiO4giOEAP/IoIX+RH89EFuJSk9NEC3kBylTQo4kPHEyu4MWTIkQwIOvg45pPI0N+A9hAttPF9OVNCSm3mgJWnen7m3cFgrc6XrFfyGEy3gDOj/w9y/AAAAAElFTkSuQmCC" alt="" class="hide">
+                </div>
+                <div class="sticky-nav-options">
+                    <button class="badge nav-item hide">Explore Premium</button>
+                    <button class="badge nav-item dark-badge"><i class="fa-regular fa-circle-down"
+                            style="margin-right: 9px;"></i>Install app</button>
+                    <i class="fa-regular fa-user"></i>
+                </div>
+            </div>
+            
+                <h2 class="artistname">Popular Artists</h2>
+                <div class="singercontainer">
+                    <div class="singerimg">
+                        <img src="/assets/pritam-Ca3l7QlZ.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?q=spotify+cover+image+of+pritam&sca_esv=02a4ee299fbe318f&sca_upv=1&sxsrf=ADLYWILCWHVMz0haIkhya_cpUx6LlBNoFw%3A1720643509440&ei=te-OZtLTGo2gseMP8ouquA8&ved=0ahUKEwiSgqnJqJ2HAxUNUGwGHfKFCvcQ4dUDCBA&uact=5&oq=spotify+cover+image+of+pritam&gs_lp=Egxnd3Mtd2l6LXNlcnAiHXNwb3RpZnkgY292ZXIgaW1hZ2Ugb2YgcHJpdGFtMgUQIRigATIFECEYoAEyBRAhGKABMgUQIRifBUjxFVDjBVjBEnABeACQAQCYAcABoAH-B6oBAzAuNrgBA8gBAPgBAZgCBqACmwjCAgQQIxgnwgIGEAAYFhgewgILEAAYgAQYhgMYigXCAggQABiABBiiBMICBxAhGKABGAqYAwCIBgGSBwMwLjagB7od&sclient=gws-wiz-serp#vhid=cHMUCCXpUz4TrM&vssid=l">Pritam</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/arjit-Bla1YV15.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?q=spotify+cover+image+of+arijit+singh&sca_esv=02a4ee299fbe318f&sca_upv=1&sxsrf=ADLYWIKtja5z_Zuesh7_E0Ty2pObLAsDAQ%3A1720643514423&ei=uu-OZv7JGdePseMP2MuNsAw&oq=spotify+cover+image+of+arjit&gs_lp=Egxnd3Mtd2l6LXNlcnAiHHNwb3RpZnkgY292ZXIgaW1hZ2Ugb2YgYXJqaXQqAggAMgcQIRigARgKMgcQIRigARgKMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwUyBRAhGJ8FMgUQIRifBTIFECEYnwVIxyBQ6AhY0xNwAngBkAEAmAHkBaABnxOqAQkzLTIuMS4xLjG4AQHIAQD4AQGYAgegAtkTwgIKEAAYsAMY1gQYR8ICBBAjGCfCAgYQABgWGB7CAggQABiABBiiBMICBRAhGKABmAMAiAYBkAYIkgcJMi4zLTIuMi4xoAfHKA&sclient=gws-wiz-serp#vhid=iQMg7FF5IdnYTM&vssid=l">Arjith
+                            Singh</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/ar%20rehaman-DeIK6LcY.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?gs_ssp=eJzj4tTP1TcwTE83tTRg9OJMLFIoSszITcwDAEOFBmo&q=ar+rahman&oq=ar+rehman&gs_lcrp=EgZjaHJvbWUqDwgBEC4YChiDARixAxiABDIGCAAQRRg5Mg8IARAuGAoYgwEYsQMYgAQyCQgCEAAYChiABDIJCAMQABgKGIAEMgkIBBAAGAoYgAQyCQgFEAAYChiABDIMCAYQABgKGLEDGIAEMgkIBxAAGAoYgAQyCQgIEAAYChiABNIBCTUyNTRqMGoxNagCCLACAQ&sourceid=chrome&ie=UTF-8">A.R.Rahman</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/anirudh-B_RbnMLK.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a href="/assets/spb.jpeg" alt="">
+                            <a
+                                href="https://www.google.com/search?q=Anirudh+Ravichendar&sca_esv=289b83ef89ab5e90&sca_upv=1&sxsrf=ADLYWIIuuD36rKIV2f5cl1HtsvtJEIE9lg%3A1720552705240&ei=AY2NZqWxDquhseMP5P6q6Ag&ved=0ahUKEwjltcCm1pqHAxWrUGwGHWS_Co0Q4dUDCBA&uact=5&oq=Anirudh+Ravichendar&gs_lp=Egxnd3Mtd2l6LXNlcnAiE0FuaXJ1ZGggUmF2aWNoZW5kYXIyChAuGIAEGLEDGA0yDRAuGIAEGLEDGIMBGA0yBxAAGIAEGA0yChAAGIAEGLEDGA0yBxAAGIAEGA0yBxAAGIAEGA0yBxAuGIAEGA0yBxAAGIAEGA0yBxAAGIAEGA0yBxAAGIAEGA0yGRAuGIAEGLEDGA0YlwUY3AQY3gQY4ATYAQFI3wtQAFgAcAB4AZABAJgBsQGgAbEBqgEDMC4xuAEDyAEA-AEC-AEBmAIBoALFAZgDALoGBggBEAEYFJIHAzAuMaAH-Q4&sclient=gws-wiz-serp">Anirudh
+                                Ravichendar</a>
+                            <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/spb-DY9SzWFC.jpeg" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?q=spb&sca_esv=289b83ef89ab5e90&sca_upv=1&sxsrf=ADLYWILYt7YMOFUoHWwpkR3bE-932pP3Gw%3A1720552826281&ei=eo2NZo_xEIGUseMP9760gAI&gs_ssp=eJzj4tTP1TcwqyowMDJg9GIuLkgCACSJBFQ&oq=spb&gs_lp=Egxnd3Mtd2l6LXNlcnAiA3NwYioCCAAyDhAuGIAEGJECGLEDGIoFMg4QLhiABBiRAhixAxiKBTIQEC4YgAQY0QMYQxjHARiKBTIFEAAYgAQyBRAAGIAEMgUQABiABDINEAAYgAQYsQMYgwEYCjIFEAAYgAQyCBAAGIAEGLEDMgUQABiABDIdEC4YgAQYkQIYsQMYigUYlwUY3AQY3gQY4ATYAQFIsRVQAFjHCnAAeAGQAQCYAZ4BoAG0A6oBAzAuM7gBAcgBAPgBAZgCA6AC3QPCAgQQIxgnwgIKEC4YgAQYQxiKBcICDRAuGIAEGEMY1AIYigXCAgoQABiABBhDGIoFwgILEC4YgAQYkQIYigXCAhAQABiABBixAxhDGIMBGIoFmAMAugYGCAEQARgUkgcDMC4zoAf7MQ&sclient=gws-wiz-serp">S.P.Bala
+                            Subramanyam</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/justin%20bieber-D067DYnk.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?q=justin+bieber&sca_esv=289b83ef89ab5e90&sca_upv=1&sxsrf=ADLYWIJwmdcQgHmTm2r5dm42pwRkhfSp2A%3A1720552728437&ei=GI2NZpawGvmeseMPy62s4AI&gs_ssp=eJzj4tLP1TcwKzcqzjM1YPTizSotLsnMU0jKTE1KLQIAcHYIsw&oq=Justin+Bieber&gs_lp=Egxnd3Mtd2l6LXNlcnAiDUp1c3RpbiBCaWViZXIqAggAMgsQLhiABBixAxiDATILEAAYgAQYsQMYgwEyCxAAGIAEGLEDGIMBMgUQABiABDILEAAYgAQYsQMYgwEyDhAAGIAEGLEDGIMBGIoFMg4QABiABBixAxiDARiKBTIOEAAYgAQYsQMYgwEYigUyBRAAGIAEMg4QABiABBixAxiDARiKBTIaEC4YgAQYsQMYgwEYlwUY3AQY3gQY4ATYAQFItg5QAFgAcAB4AZABAJgBpgGgAaYBqgEDMC4xuAEByAEA-AEC-AEBmAIDoAL5GJgDAOIDBRIBMSBAugYGCAEQARgUkgcHMC4xLjctMqAHlQg&sclient=gws-wiz-serp">Justin
+                            Bieber</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/aw-sMMH8Iui.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?q=alan+walker&sca_esv=289b83ef89ab5e90&sca_upv=1&sxsrf=ADLYWIK9cEb77VxZ_8UMt3Nk_kAsVZs-OQ%3A1720552752449&ei=MI2NZtWYG9WfnesP24Ku0Aw&gs_ssp=eJzj4tVP1zc0TKpIM0kuykkzYPTiTsxJzFMoT8zJTi0CAH18CSI&oq=Alan+Walker&gs_lp=Egxnd3Mtd2l6LXNlcnAiC0FsYW4gV2Fsa2VyKgIIADINEC4YgAQYsQMYQxiKBTIQEC4YgAQYsQMYQxiDARiKBTINEAAYgAQYsQMYQxiKBTINEC4YgAQYsQMYQxiKBTIKEAAYgAQYQxiKBTIKEC4YgAQYQxiKBTIKEAAYgAQYQxiKBTIKEAAYgAQYQxiKBTIKEC4YgAQYQxiKBTIKEAAYgAQYQxiKBTIfEC4YgAQYsQMYQxiDARiKBRiXBRjcBBjeBBjgBNgBAUitClAAWABwAHgBkAEAmAHHAaABxwGqAQMwLjG4AQHIAQD4AQL4AQGYAgKgAtcHwgIcEC4YgAQYsQMYQxiKBRiXBRjcBBjeBBjfBNgBAZgDALoGBggBEAEYFJIHBzItMS41LTGgB-ET&sclient=gws-wiz-serp">Alan
+                            Walker</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/anurag-JUqzOipy.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?q=anurag+kulkarni&sca_esv=289b83ef89ab5e90&sca_upv=1&sxsrf=ADLYWIILABVq6Z-U-8kVnd6vEoc-4_gzqg%3A1720552775706&ei=R42NZsTrKoGMseMP25CNwAI&gs_ssp=eJzj4tVP1zc0TDYuL7E0yMszYPTiT8wrLUpMV8guzclOLMrLBACf9AqO&oq=Anurag+Kulakarni&gs_lp=Egxnd3Mtd2l6LXNlcnAiEEFudXJhZyBLdWxha2FybmkqAggAMg0QLhiABBixAxiDARgKMgcQABiABBgKMgcQABiABBgKMgcQLhiABBgKMgcQABiABBgKMgcQLhiABBgKMgoQLhiABBjUAhgKMgcQABiABBgKMgcQLhiABBgKMgcQLhiABBgKMhwQLhiABBixAxiDARgKGJcFGNwEGN4EGOAE2AEBSN8SUABYAHAAeAGQAQCYAagBoAGoAaoBAzAuMbgBAcgBAPgBAvgBAZgCAqAC2BOYAwC6BgYIARABGBSSBwcwLjEuOC0xoAefFQ&sclient=gws-wiz-serp">Anurag
+                            Kulakarni</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/mickey-CS8QIAfG.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?q=mickey+j+meyer&sca_esv=289b83ef89ab5e90&sca_upv=1&sxsrf=ADLYWIK4QsvNPoV0LW6zLBY5NZMLuO82Kg%3A1720552801473&ei=YY2NZsDQHKOOseMP3Ny9qAk&oq=Mickey+J.Meyer&gs_lp=Egxnd3Mtd2l6LXNlcnAiDk1pY2tleSBKLk1leWVyKgIIADIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeSMMUUABYAHAAeAGQAQCYAaMBoAGjAaoBAzAuMbgBAcgBAPgBAvgBAZgCAaACrAGYAwCSBwMwLjGgB9kF&sclient=gws-wiz-serp">Mickey
+                            J.Meyer</a>
+                        <p>Artist</p>
+                    </div>
+                    <div class="singerimg">
+                        <img src="/assets/gv%20prakash-BQvrdeGH.jpeg" alt="" class="pic">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton">
+                        <a
+                            href="https://www.google.com/search?gs_ssp=eJzj4tLP1TcwMo_PMDY0YPTiSi9TKChKzE4szgAAT2QHEA&q=gv+prakash&oq=gv+pra&gs_lcrp=EgZjaHJvbWUqDwgBEC4YQxixAxiABBiKBTISCAAQABhDGOMCGLEDGIAEGIoFMg8IARAuGEMYsQMYgAQYigUyBggCEEUYOTIMCAMQABhDGIAEGIoFMgoIBBAAGLEDGIAEMgcIBRAuGIAEMgcIBhAAGIAEMgcIBxAAGIAEMgoICBAAGLEDGIAEMgcICRAAGIAE0gEJNjYwMGoxajE1qAIIsAIB&sourceid=chrome&ie=UTF-8"></a>
+                        <p>Artist</p>
+                    </div>
+        </div>
+                <!-- hi there  -->
+            </div>
+            <div class="cards">
+                <h2>Recently Played</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="/assets/darshana-DWlPyux6.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio1"
+                            onclick="changeicon(this)">
+                        <audio id="audio1" src="/assets/darshana.mp3" preload="auto"></audio>
+                        <p class="card-title">Darshana</p>
+                        <p class="card-info">
+                            Song · Hesham Abdul Wahab</p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/bachelor-DFYwup-g.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio2"
+                            onclick="changeicon(this)">
+                        <audio id="audio2" src="/assets/Adiye.mp3" preload="auto"></audio>
+                        <p class="card-title">Adiye</p>
+                        <p class="card-info">
+                            Song · Dhibu Ninan Thomas
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/sir-BWhAxOLh.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio3"
+                            onclick="changeicon(this)">
+                        <audio id="audio3" src="/assets/3-Sirivennala.mp3" preload="auto"></audio>
+                        <p class="card-title">Sirivennala</p>
+         
+                        <p class="card-info">
+                            Song · Anurag Kulakarni
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/i-BrVUXyXf.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio4"
+                            onclick="changeicon(this)">
+                        <audio id="audio4" src="/assets/Nuvvunte Naa Jathagaa.mp3" preload="auto"></audio>
+                        <p class="card-title">Nuvvunte Naa Jathagaa</p>
+     
+                        <p class="card-info">
+                            Song · A.R.Rahaman
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/teenmaar-ClWbNnjT.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio5"
+                            onclick="changeicon(this)">
+                        <audio id="audio5" src="/assets/Vayyarala.mp3" preload="auto"></audio>
+                        <p class="card-title">Vayyarala</p>
+  
+                        <p class="card-info">
+                            Song · Karunya
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/son-BRSXfLUq.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio6"
+                            onclick="changeicon(this)">
+                        <audio id="audio6" src="/assets/Seethakaalam - SenSongsMp3.Co.mp3" preload="auto"></audio>
+                        <p class="card-title">Seethakaalam</p>
+  
+                        <p class="card-info">
+                            Song · Yazin Nazir
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/bhe-CO6J3OnL.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio7"
+                            onclick="changeicon(this)">
+                        <audio id="audio7" src="/assets/Singles Anthem - SenSongsMp3.Co.mp3" preload="auto"></audio>
+                        <p class="card-title">Singles Anthem</p>
+  
+                        <p class="card-info">
+                            Song · Anurag Kulakarni
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/appudo-Cyoo86-s.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio8"
+                            onclick="changeicon(this)">
+                        <audio id="audio8" src="/assets/Appudo Ippudo.mp3" preload="auto"></audio>
+                        <p class="card-title">Appudo Ippudo</p>
+  
+                        <p class="card-info">
+                            Song · Siddharth
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/jawan-BPZq6hvj.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio9"
+                            onclick="changeicon(this)">
+                        <audio id="audio9" src="/assets/jawan.mp3" preload="auto"></audio>
+                        <p class="card-title">Hayyoda</p>
+  
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/hello-DHAxCcJv.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio10"
+                            onclick="changeicon(this)">
+                        <audio id="audio10" src="/assets/Peddha Peddha Kallathoti.mp3" preload="auto"></audio>
+                        <p class="card-title">Peddha Peddha Kallathoti</p>
+  
+                        <p class="card-info">
+                            Song · Yazin Nazir
+                        </p>
+                    </div>
+                </div>
+
+                <h2>Trending now near you</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="/assets/devera-DGgbENmV.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio11"
+                            onclick="changeicon(this)">
+                        <audio id="audio11" src="/assets/Fear Song.mp3" preload="auto"></audio>
+                        <p class="card-title">Fear Song</p>
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <img src="/assets/kalki-Dotiinlz.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio12"
+                            onclick="changeicon(this)">
+                        <audio id="audio12" src="/assets/Ta Takkara.mp3" preload="auto"></audio>
+                        <p class="card-title">Ta Takkara</p>
+   
+                        <p class="card-info">
+                            Song · Sanjith Hedge
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/hi%20nanna-CD0wWy3e.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio13"
+                            onclick="changeicon(this)">
+                        <audio id="audio13" src="/assets/Samayama.mp3" preload="auto"></audio>
+                        <p class="card-title">Samayama</p>
+ 
+                        <p class="card-info">
+                            Song · Anurag Kulakarni
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/animal2-DXIOc_vM.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio14"
+                            onclick="changeicon(this)">
+                        <audio id="audio14" src="/assets/Evarevaro.mp3" preload="auto"></audio>
+                        <p class="card-title">Evarevaro</p>
+                        <p class="card-info">
+                            Song · Vishal Mishra
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/jannu-BMwp3prA.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio15"
+                            onclick="changeicon(this)">
+                        <audio id="audio15" src="/assets/The Life Of Ram - SenSongsMp3.Co.mp3" preload="auto"></audio>
+                        <p class="card-title">The Life Of Ram</p>
+                        <p class="card-info">
+                            Song · Pradeep Kumar
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/psycho-CeV__ueA.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio16"
+                            onclick="changeicon(this)">
+                        <audio id="audio16" src="/assets/Psycho Saiyaan.mp3" preload="auto"></audio>
+                        <p class="card-title">Psycho Saiyaan</p>
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/animal1-D11UlyGn.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <audio id="audio17" src="/assets/Ammayi.mp3" preload="auto"></audio>
+                        <p class="card-title">Ammayi</p>
+                        <p class="card-info">
+                            Song · Ragav Chaithanya
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/guntur-BsnlWcaz.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio18"
+                            onclick="changeicon(this)">
+                        <audio id="audio18" src="/assets/Mawaa Enthaina.mp3" preload="auto"></audio>
+                        <p class="card-title">Mawaa Enthaina</p>
+                        <p class="card-info">
+                            Song · Thaman S
+                        </p>
+                    </div>
+
+                </div>
+                <h2>Recommended for Today</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="/assets/oori%20peri%20bhairavakona-DeWeMUNv.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio19"
+                            onclick="changeicon(this)">
+                        <audio id="audio19" src="/assets/Nijame Ne Chebuthunna.mp3" preload="auto"></audio>
+                        <p class="card-title">Nijame Ne Chebuthunna</p>
+               
+                        <p class="card-info">
+                            Song · Sid Sriram
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/panjaa-bW4MyUE8.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio20"
+                            onclick="changeicon(this)">
+                        <audio id="audio20" src="/assets/Panja.mp3" preload="auto"></audio>
+                        <p class="card-title">Panjaa</p>
+                        <p class="card-info">
+                            Song · Yuvan Shankar Raja
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/padipadi-BvXARY_Q.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio21"
+                            onclick="changeicon(this)">
+                        <audio id="audio21" src="/assets/Padi Padi Leche.mp3" preload="auto"></audio>
+                        <p class="card-title">Padi Padi Leche</p>
+               
+                        <p class="card-info">
+                            Song · Hanu Ragavapudi
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/mr%20nookaya-kvUdf55a.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio22"
+                            onclick="changeicon(this)">
+                        <audio id="audio22" src="/assets/Oke Oka Jeevitham.mp3" preload="auto"></audio>
+                        <p class="card-title">Oke Oka Jeevitham</p>
+   
+                        <p class="card-info">
+                            Song · Haricharan
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/hoyna-C9bSOcWT.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio23"
+                            onclick="changeicon(this)">
+                        <audio id="audio23" src="/assets/Hoyna Hoyna - SenSongsMp3.Co.mp3" preload="auto"></audio>
+                        <p class="card-title">Hoyna Hoyna</p>
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/orange-BIznBMHm.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio24"
+                            onclick="changeicon(this)">
+                        <audio id="audio24" src="/assets/Hello Rammante.mp3" preload="auto"></audio>
+                        <p class="card-title">Hello Rammante</p>
+                        <p class="card-info">
+                            Song · Vija Prakash
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/velli-BFeKKWZu.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio25"
+                            onclick="changeicon(this)">
+                        <audio id="audio25" src="/assets/Vellipomaake-SenSongsMp3.Com.mp3" preload="auto"></audio>
+                        <p class="card-title">Vellipomaake</p>
+                        <p class="card-info">
+                            Song · Sid Sriram
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/jalsa-16pkD6SW.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio26"
+                            onclick="changeicon(this)">
+                        <audio id="audio26" src="/assets/Gaallo Thelinattunde.mp3" preload="auto"></audio>
+                        <p class="card-title">Gaallo Thelinattunde</p>
+                        <p class="card-info">
+                            Song · Tippu
+                        </p>
+                    </div>
+                </div>
+                <h2>English Songs</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="/assets/perfect-AHVmV-MI.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio27"
+                            onclick="changeicon(this)">
+                        <audio id="audio27" src="/assets/Perfect.mp3" preload="auto"></audio>
+                        <p class="card-title">Perfect</p>
+                        <p class="card-info">
+                            Song: Ed Sheeran
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/wanna-DLJc7omG.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio28"
+                            onclick="changeicon(this)">
+                        <audio id="audio28" src="/assets/I-Wanna-Be-Yours.mp3" preload="auto"></audio>
+                        <p class="card-title">I Wanna Be Yours</p>
+                        <p class="card-info">
+                            Song: Arctic Monkeys
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/baby-DzoXFxGk.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio29"
+                            onclick="changeicon(this)">
+                        <audio id="audio29" src="/assets/Baby_320(PaglaSongs).mp3" preload="auto"></audio>
+                        <p class="card-title">Baby</p>
+                        <p class="card-info">
+                            Song: Justin Bieber
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/summer-Dxse46VZ.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio30"
+                            onclick="changeicon(this)">
+                        <audio id="audio30" src="/assets/Summertime-Sadness_320(PagalWorld).mp3" preload="auto"></audio>
+                        <p class="card-title">Summertime</p>
+                        <p class="card-info">
+                            Song: Lana Del Rey
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/shape-CkLOo9bS.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio31"
+                            onclick="changeicon(this)">
+                        <audio id="audio31" src="/assets/Shape-of-you-(Slowed---reverb)_320(PagalWorld).mp3"
+                            preload="auto"></audio>
+                        <p class="card-title">Shape Of You</p>
+                        <p class="card-info">
+                            Song: Ed Sheeran
+                        </p>
+                    </div>
+                </div>
+                <h2>Popular Albums</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="/assets/vikram-DF52PtIF.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio32"
+                            onclick="changeicon(this)">
+                        <audio id="audio32" src="/assets/Wasted.mp3" preload="auto"></audio>
+                        <p class="card-title">Wasted</p>
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/galli-Dfulj9TW.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio33"
+                            onclick="changeicon(this)">
+                        <audio id="audio33" src="/assets/Gaali Vaaluga.mp3" preload="auto"></audio>
+                        <p class="card-title">Gaali Vaaluga</p>
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/ninnu-ScEgJ7sy.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio34"
+                            onclick="changeicon(this)">
+                        <audio id="audio34" src="/assets/Ninnu Chuse Anandamlo - SenSongsMp3.Co.mp3"
+                            preload="auto"></audio>
+                        <p class="card-title">Ninnu Choosi Anandamlo</p>
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/bad-CdYqni40.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio35"
+                            onclick="changeicon(this)">
+                        <audio id="audio35" src="/assets/Bad Boy.mp3" preload="auto"></audio>
+                        <p class="card-title">Bad Boy</p>
+                        <p class="card-info">
+                            Song · Badshah
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/arjun%20reddy-Dx_1RZpJ.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio36"
+                            onclick="changeicon(this)">
+                        <audio id="audio36" src="/assets/Telisiney Na Nuvvey.mp3" preload="auto"></audio>
+                        <p class="card-title">Telisiney Na Nuvvey</p>
+                        <p class="card-info">
+                            Song · L.V. Revanth
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/aavesh-CXJm_-nN.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio37"
+                            onclick="changeicon(this)">
+                        <audio id="audio37" src="/assets/Illuminati.mp3" preload="auto"></audio>
+                        <p class="card-title">Illuminati</p>
+                        <p class="card-info">
+                            Song · Sushin Shyam
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/ra%20one-SR2N1KdW.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio38"
+                            onclick="changeicon(this)">
+                        <audio id="audio38" src="/assets/Chammak Challo.mp3" preload="auto"></audio>
+                        <p class="card-title">Chammak Challo</p>
+                        <p class="card-info">
+                            Song · Akon
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <img src="/assets/card4img-BqypZfTQ.jpeg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio39"
+                            onclick="changeicon(this)">
+                        <audio id="audio39" src="/assets/Naa-Ready.mp3" preload="auto"></audio>
+                        <p class="card-title">Naa Ready</p>
+                        <p class="card-info">
+                            Song · Anirudh Ravichander
+                        </p>
+                    </div>
+                </div>
+                <h2>Featured charts</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="/assets/IMG-20240720-WA0003-Loj0-pmY.jpg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Top Songs Global</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="/assets/IMG-20240720-WA0004-DXTKT6rL.jpg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Top Songs India</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <img src="data:image/jpeg;base64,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" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Top 50 India</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="data:image/jpeg;base64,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" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Top 50 Belarus</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/IMG-20240720-WA0008-Kd4wVEnK.jpg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Top Songs USA</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/IMG-20240720-WA0009-BWXJRBGY.jpg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Top 50-Global</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="data:image/jpeg;base64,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" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Viral 50-Global</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+                    <div class="card">
+                        <img src="/assets/IMG-20240720-WA0011-C7kccAm_.jpg" alt="" class="card-img">
+                        <img src="/assets/playbutton-BDpeJQND.png" class="playbutton" data-audio-id="audio17"
+                            onclick="changeicon(this)">
+                        <p class="card-title">Top Songs Austria</p>
+                        <p class="card-info">
+                            Your daily update of the most played tracks right...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <br><br><br>
+            <div class="credits">
+                <div class="creditrows">
+                    <h3>Company</h3>
+                    <p>About</p>
+                    <p>Jobs</p>
+                    <p>For the Record</p>
+                </div>
+                <div class="creditrows">
+                    <h3>Communities</h3>
+                    <p>For Artist</p>
+                    <p>Developers</p>
+                    <p>Advertising</p>
+                    <p>Investors</p>
+                    <p>Vendors</p>
+                </div>
+                <div class="creditrows">
+                    <h3>Useful links</h3>
+                    <p>Support</p>
+                    <p>Free Mobile App</p>
+                </div>
+                <div class="creditrows">
+                    <h3>Spotify Plans</h3>
+                    <p>Premium Individual</p>
+                    <p>Premium Duo</p>
+                    <p>Premium Family</p>
+                    <p>Premium Student</p>
+                    <p>Spotify Free</p>
+                </div>
+                <div class="creditrows">
+                    <div class="crediticons">
+                        <a href="https://www.instagram.com/spotify/"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/spotify/"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.twitter.com/spotify/"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div><br><br><br>
+            <div class="footer">
+                <div class="line"></div>
+            </div>
+            <h5 style="font-weight: 200;">© 2024 Spotify AB</h5>
+            <br><br><br><br><br><br>
+        </div>
+        <div class="music-player hidex">
+            <div class="album">
+                <img src="/assets/darshana-DWlPyux6.jpeg" alt="" class="alb">
+                <div class="song">
+                    <p class="song-name" class="name">Darshana</p>
+                    <a href="#" class="singer">Hesham Abdul Wahab</a>
+                </div>
+                <div class="like">
+                    <img src="data:image/png;base64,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" alt="" class="liked">
+                </div>
+            </div>
+
+            <div class="player">
+                <div class="player-controls">
+                    <img src="data:image/png;base64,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" alt="" class="player-control-icon">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFsAAABkCAYAAADpGkzhAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAANxSURBVHgB7ZztcdNAEIbXGf4nJZgOQgemg9CBqYBQAaaCQAVABaQDoALSASrBVODsjtcZRaPI+tjb+3qfGY2cjH89c3l1u7cKHQ6Hu8NyNgR6YTdrdXx1wT9f03LWBJ4hcvn6xB//8nXL1+UrAuaw5Bu+3VFnEV4QMEPilK9f/PEn9fy1Y2UbIJHBN4mM26HvQfZCNJdF8tW570L2THQH9o0mbA4geyKylaOj5A1NBA/IkbS2cv9ohmgBK3sELPkD33Y0IpeHgOwBNJdlNW/IAMjuQXNZipIbMgSyW+h+WSJj1FZuKpCtsOgtHSNjTYGoXrZ1Lg9RrWyNDMnlLTlRnezQuTxEVbLnlNiWVFFBsuRrbX3KtaZIFC1bS2zJZTkt2VBkio0RqxLbkuJkay7LarY4WzWlGNlLWp9eZC875lZuKlnL1hJbIiNpySey3I20TrElNrIQLWS1sjWXpY+xpQzJQnZOuTxE8rJjl9iWJJvZrVyOWmJbktzKHjtdlCNJyU6xxLYkCdkl5fIQUWXnUGJbEuUBaTFdlCPuK7v0XB7CTbbnKXaqBJcdarooR4LJLqXEtiSI7Jde4Kkd093IuRd4asdqZV/qKXZxJbYlVrK/EDgLXvNwBLIdgWxHINsRyHYEsh2BbEcg2xHIdgSyHYFsRyDbEch2BLIdsZL9ma97AoNYyW5Wq9U7vr+XzwR6MY0RFv6dr9d0XOmgQ5DMZuE7von0HwSeCPaAZOESLVtCtDwRfDfSiZY9VYzb1k+j5Q1VHC2u++xWtIj0hiojSlHDwh80WqrK86gVpOQ5395SJdESvVxvRYus9IYKJpneiEovOlqSa0S1oqW4KjTJrp+u8h0do6WYBlfSLVaVXkyDK4t+dikNrqwOD3JvcGV3UtPaKkq8NJQR2R6LsfB7jZaPlIn07M8gWbi89ZBFFVrEgW8uVWhRp+upV6FFjjKk2uAqdm6kEy0PlADFD+modDmsiB4t1UxEabSI9GhVaFXjZyx8H7MKrXLWL9aYRdWDld5jFphiJb8xC8hWWtEi+/OGAgDZHVj471BVKGS/QIgqFLIHsG5wQfYIrBpckD2BVrR8pRlA9kR0lcv/wpo8ZgHZM5kzZgHZC5kyZgHZRoxpcEG2IecaXJAdgE60NKffi+w/tIw94W2wXjRaTlvF/483Z24aO1cUIQAAAABJRU5ErkJggg==" alt="" class="player-control-icon backward">
+                    <img src="data:image/png;base64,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" alt="" class="player-control-icon" id="footerPlayPause" style="opacity: 1;">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFsAAABkCAYAAADpGkzhAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAANiSURBVHgB7drhURsxEIbhD08KoATRQdIBVBBKEB1ABZgKIBXgDkgHqAOSCnLpgA6cVZQdEzibw5b2VtI+M5pMgOHHO5rldBbW6/UxrVtaDmYUtTlfH+5yQb/rmNYlrUf6wjXMmM843NfFi/84WksK/ouWh8luMfI1R+uegj/YaMlrseN757TiLr+36HksJvyMR5rnHuYgU2JHDmm0xJ1+DrOXqbGZo/Vgo2U/H43NPNI8v7bo0+0bmy1h83yyQ2NHDpt57mC2yhGbOdij4k45YzNP68mO/m+ViB3F9y129H+lVGzmkOb5o42W8rHZKWyei8VmHulR8RIdko4dOVq3Pc7zOWIzhzTPuxktc8ZmHmmeN//RnIbYjD+a82iUptiRw+bon+NzP1W0xWYO6RTa1DzXGpt5/HuViwZoj82aOPrXEjtySPP8qdbRUlNsFv9wVnn0rzE286jsFlfNsSOHiuZ57bGZQwW3uFqJzVTf4motNvNQePRvNXbkoOwWV8uxmYOSW1w9xGYem1tcx5hBT7HZEukll4ewHmNHDjPc4uo1NnMQfFTsPTbzELjFZbE3it/isthvORS6xfUJZptTpHm+QiYW+30emdgYEWSxBVlsQRZbkMUWZLEFWWxBFluQxRZksQVZbEEWW5DFFmSxBVns9wVaK2RgsbcbaJ0dHR2d0b+/kYF9ePDWM61vtO4o9DMystj/C7QuKPKAAix2MiBFDiio95kdx8QVRT4pHTrqeWevkEJnncu79LizA9JTxoVk6KinnR3D3lDgO8ykl9jxUW4pvZNfaz12QJrLP6BAq7EHpMjfoUhrsYud/nJoKXZAwdNfDi3EHiBw+suh5tiqR8aYWmPHP3xXmkfGmNpix0e4qxpGxphajuv8wuhLraGjGna2itNfDppjB6R3GQGN0BibR8YKjdEW+wYVPcp9lJbYAcpPfznMHXtAJae/HOaKXd3pL4c5Ygd0MDLGSMYe0NHIGCNxguTP/k56Dh2V3tkrCF8X0KzUzg6Y6bqAZrl39uzXBTTLGbuZF0al5Igd0NgLo1IOiT0gRV7BTLJv7KZfGJXy0dgBnZ7+cpgae0Dnp78c3ovd5QujUnbFrvK6gGZjsau+LqDZy+N6E9cFNIux/x6xaZ3YMXurgMP9/AM8GMj5mW/6VQAAAABJRU5ErkJggg==" alt="" class="player-control-icon forward">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAABlCAYAAAChgqZ/AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAQ0SURBVHgB7Z2LddowFIYvOR2AEdwJGiYomaDpBKUTJJkAMkHIBKQTJJkAOgHZAHcC2EC991gmxLFBso19Zf/fOYrzkDhGX6yXzdWAasIYExHYMxgMYqqBAZXAyrjm9J3TJaeIQB47Tm+cXjmtWNobeeIliMWM+TDlNCZQhpjTPYt6ci3gJAhiaicmR1EnBbGcBz7cEjgHT5zuWNSuKEOhINvPPFPSx4DzEXO6KhpU5AqycpaEzr8pYiqQ9EkQyxnyYU2Q0zQx5Ui6yMkofU5EoGkiTovsLz8I4qtnwocJgbYYs4MPA7J9E1eh34kpmYjJcUdAkG4ioveJvA9Sh6NP/RELmho/1nZ+BI7AdXTJaWn8WOS90MbjBeYEvOA6m3nU79Ykg7V94YlH4RmBUnDd3ZaqZ/5h4VjomUAluA7njnW9PCy0cSwUEagE1+HQJE2YC8ML/uJ6u+C1rnscfcauuz06Zr+UedDQMfMLgbpYOeaLRFDkmNn7ZhMoxLUuowtyZ0ugFo7dXsjiIwi0AAQpB4KUA0HKgSDlQJByIEg5EKQcCFIOBCkHgpQDQcqBIOVAkHIgSDkQpBwIUg4EKQeClANByoEg5UCQciBIORCkHAhSDgQpB4KUA0HKgSDlQJByIEg5EKQcCFIOBCkHgpQDQcqBIOVAkHK+UI8xSUSpG0rCTcv38vH4Pz5xrc9NbwVZORKwKBtwT6IefmNJd6SAXjZxR+SkSNiwGSmgd4Ic5KTcmMOgei3RK0EecoQ07mir9EaQp5wUXEFNUFKO0HqEr84LqiDn3icq1bnotKCKcmakABHk+l8yooDQLMeGIXVhJ4Jc29kxBUIAV861Y77EjWMU2q2GecEpbFTdtfFnRg1h3KMsD9MCS8cCD6QYE4acqeM5rQ8L+UREvyWFmDDkjD3Oa559c67BtgVVkkwYcq496zjKvoDP5g/CwiiIRG+Uy7Hn92D82O9+crh/kHRIG/Jf3lhRsn9Q1Vn3m+/E0JQfrb2Qe/T3ssg5/bBH3zr9mkb5/7CHnUmarrYGAhGf1D/XzBXkaOeR62HfheRtMihvekzN4ytIRjldkxNTsvvWviXJW+r5bTOqxSR77XVNjki5yjbznwTZtu+KdEv6Rd0ilRNn/5C7WBqApIi6Qyond5BVuJp9IOmF9BFTNxApoyI5wtHbDSKJ00/S1y/9pbCRq0YWZkenNs0akCN2UiqrsPIcWUT104dRXLr71tx1zucs6BCuHBEl6RvVV0ldnQfF9D6ZX/lOxksJOsRWVEQVH7DgE1+RJxUkrTjd03kREbGG2+atUmEtbkqgGSApACApACApACApACApACApACApACpIUvn0UicpKSmIBzU7Q0lJra/z9eYDXHZNTO5v+Tx9hCuoaTyupC2BdnCUNCPQHickPRNoHytpYpJPd2zscUKK+A+/ZdEj6OqGhAAAAABJRU5ErkJggg==" alt="" class="player-control-icon">
+                </div>
+                <div class="playback-bar">
+                    <span class="curr-time">00:00</span>
+                    <input type="range" min="0" max="100" class="progress-bar" step="1">
+                    <span class="tot-time">04:23</span>
+                </div>
+            </div>
+            <div class="controls hidex">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA80lEQVR4nO2ZMQ7CMAxFM3EDlnZmQIKbsHIWzsIN6MDK0pNwhgpEu3Z4CNEODEhOCsQWfnMq/VfbUZSE4DiOow5gARyBjvx0QAWUMeEv6KMRSQx/XisHiYCGtnnHTSLwQsgMsXlc4MPgFcgMXgEhQA2spevV7UI86YE9MJ8aPJfAyBXYATPp99oERs7A1rLASPJ8oEQgeT5QJJA0HygUiJoPlAtsLAqYbaHe8hDXwComuBYBUZ9rFDB7lOgtH+ZOwHJq4GwC3wIXyAxegczwjxVoMX65W2H8er0cHhO00QCFtO+Kh62SdmqHLLLwjuM44ZfcAeQvWFO3/u1OAAAAAElFTkSuQmCC" alt="">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAC3UlEQVR4nO2YXYhNURTHN0ZMM1fKeCEf8+ZJM1EzoygkDwylucZHzYNXD56Y8kBMJpQHISnl40EUKbx45M1HPjM1RIjIR2HI1+Wn1Ww5d991zr1H9jmnnH/dut2z196/dc9ae6+1jcmVK1eu/0bAaGAVcAJ4AAwBH4EB4BiwDBhlsihgBfCQ6roLLDRZETAC2E08/QA2mSwI6OfvtTFt+CUK1GdgL9AGNNiPfN8HfFXexII0E3bQAXoOtETYtADPHJs7qSS28u9/A1prsGtV3kRnMtTlIEcdiIMxbPc7tkf80uoQNxyIeTFs2x3be35pKwHG2UMqqAkx7AuO7Qe/xOWLjwTOOwA/5feYf0BQ7/xSly++h0qJA90x5uhw7Af9Uv9ZeB3h+l6rE8ABx/Z4EvBzle0vthPAbGWeom/4ZuCVs+gnYKuFrskJhk/kF274AHU+4Qu2gnRjvss+745yApgIzAcOAyVlnqW+d5xzSqhsccZpTghcNfV7g7dgWpl8WkpoZWyX4kSYxLmd2jz/Er5HWfgaUB9hs5nqGgAWeQO3IHOAL0qlOTnCplNOVAV4CLhuc2Cx98oTmAa8VGr8tgibDba2d3VZktgrsAPSCNxS4nVNyPgxUkmGhMoh6RmS7m1PKSDbQsY3AZeU8ZLIvYmBV+ltz2hFGjATeKyMf5vKjQNQVPbtm9LPhnRi7xX4+8CMNOBn2bIgKDnupygh1huSrBeB8WnAT1KabNlx2p1xY6ViJDxZ69KArweuOjASRmsVJ6+EJOv6xMED4XBSgdphKq9Bnijj3kiBZtISsF2BOhvccWxiu7mBrUyb04QvKjuOHF6NgbfTF1JNSi9cSA1epITEa2CqfdZg935Nu+I07kk6UAJWixN273clRV2PyYqA5UrdXrJvwpUUdR0ma2K4+ZC7zCjdBqabrIpoJy7I5ZPJuqh04nerl36yxsyJp8AjYGXNhrly5TJJ6BeECgoEoZB3bgAAAABJRU5ErkJggg==" alt="">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAABDklEQVR4nO3aQU4CQRBG4droHRAPiIHTiVcAJyocZnD/TJOZBR0XkFBOI++7QBU9aWr4qQhJkiTpLMAjsAI64JvplR7egWXpLTIBT8Cedu2AWeaT39O+L+Ah4wBW3I6XjAPoqiKv5UpcvdDlfc2BddXbNqPQoSoyj0YAz1VvfUaR/t4PoKuKrFs4hOHDv/3FFVhyOxZZY3BH+z5SxmBRXjKGOduqz7QXoVE53TJngc0vk2EKh6GXRdqTl6SReQBN/yQ2D8A84Mg8IK4N8wDMAzhlHtAw84DIgHlAmAdIum+4H4B5QOPcD8A8APOASPj276u7Nvlf4yP3A3A/oGYeEEl3beZ+AO4HSJIkKf6BH8f3mspEHfP+AAAAAElFTkSuQmCC" alt="">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IArs4c6QAAAvlJREFUeF7tnDGOE0EQRau5wi62xRHgCEiESCSQEcAZ4C5wBiKISJC4A9cAZgbbHABpGm2wGcyfcamm1u23adVUdf9Xv7dH3nUxflIVKKndaW4ASB4CAAAgWYHk9jgAAMkKJLfHAQBIViC5PQ4AQLICye1xAACSFUhujwMAkKxAcnsc0BqA/nh8PP4ZX5Vy76HV8ZGVcj95j6u2322uFg31omS1k2H4/Xa08Z3KazmeBqAbDrVlYefuLQVA1+8/WCmv5y6y5bzVAfwcjs+K1S8ti7pkb6sD6Ib9e7PyZskiW85dHUA/HL5Ws6cti7pkb6sD6IZ9Z1a2SxbZcm4CgOnbz9IFtQznX3tzvweo6ycApkcKAMmWAwAAkhVIbo8DAJCsQHJ7HACAdRToh8PHavVJ9EtjKfajjvXbbnv9Ys7OLsIB6l1ljlCn5Mx5B2oeQNfvP1spz08R0PtMMfu03Vy9nKrTPID+1+F7rfbAK+Zpz9d+t7neXTSArOPnVnR1DDXvAAAs/CuB06z+/6cAAIDJU+bijyB1RitHKoep+gBwOhQAYkS9AuEApQAA7vZnwjjAecY6DWAAAADX0CkXqWuicqDXYVxDnQ4FALcgbkGeI44jiCNI/Zrzxb1ntOrurY8DcICaMV/cO6Gqu7c+DsABasZ8ce+Equ7e+jgAB6gZ88W9E6q6e+vjABygZswX906o6u6tjwNwgJoxX9w7oaq7tz4OwAFqxnxx74Sq7t76OAAHqBnzxb0Tqrp76+OAu+4ARVhNSHRcfaievX61PumA7A0ogGqD2etX6wOAIuyMAyD5ywQBAACnh8XjasL4HRCrvwEgWGBVHgBKoeC4AnD2/6idfYYqfgrA2X9VwbkDuAGYtQc1HDdra/5F7NZBzX5djToiiE8rIB2AgLEKACBWX1kdAFKi2AQAxOorqwNAShSbAIBYfWV1AEiJYhMAEKuvrA4AKVFsAgBi9ZXVASAlik0AQKy+sjoApESxCQCI1VdWB4CUKDbhL8T2UX/t52aqAAAAAElFTkSuQmCC" alt="">
+                <span class="material-symbols-outlined controls-icon  volumeup" style="margin-right: 0;">volume_up</span>
+                <div class="volume">
+                    <input type="range" min="0" max="100" class="vol" step="10" id="volumeControl">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
